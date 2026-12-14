@@ -26,9 +26,10 @@ export class GamepadInput {
       fire: down(2) || down(1),
       special: down(5),
       mount: down(3),
+      special: down(5),
       pipe: down(13) || pad.axes[1] > .5,
     };
-    const current = { ...controls, up: down(12) || pad.axes[1] < -.5, pause: down(9) };
+    const current = { ...controls, cancel: down(1) || down(2), up: down(12) || pad.axes[1] < -.5, pause: down(9) };
     const pressed = Object.keys(current).filter(action => current[action] && !this.previous[action]);
     this.previous = current;
     return { navigation: enabled ? {left:current.left,right:current.right,up:current.up,down:current.pipe} : {left:false,right:false,up:false,down:false}, controls: enabled ? controls : emptyGamepadControls(), pressed: enabled ? pressed : [], status: 'connected', name: pad.id };
