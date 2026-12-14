@@ -65,19 +65,14 @@ let gameZoom = 110;
 const currentFields = () => campaignKind === 'crazy' ? CRAZY_FIELDS : CAMPAIGN_FIELDS;
 const currentCampaignLevel = index => campaignKind === 'crazy' ? crazyLevel(index) : campaignLevel(index);
 function activeLevel() { return game?.sceneLevel || networkLevel || playLevel || level; }
-let game = null, hover = null, stroke = null, paletteDrag = null, undoStack = [], redoStack = [], toastTimer, saveTimer;
-const audio = new GameAudio();
-let audioUnderwater = false, roomAudioSequence = 0, heardRoomAudio = 0;
-const roomAudioCues = [];
-let input = { left: false, right: false, jump: false, run: false, fire: false, mount: false, pipe: false, special: false }, keys = new Set(), touchKeys = new Map();
+let game = null, hover = null, stroke = null, paletteDrag = null, undoStack = [], redoStack = [], toastTimer, saveTimer, audioContext;
+let input = { left: false, right: false, jump: false, fire: false, special: false, mount: false, pipe: false }, keys = new Set(), touchKeys = new Map();
 const controller = new GamepadInput();
 const secondMiniController = new GamepadInput();
 let controllerInput = emptyGamepadControls();
 let raviSecondPad = emptyGamepadControls();
 const pendingActions = new Set();
-const raviSecondActions = new Set();
-const raviSecondKeys = { KeyA: 'left', KeyD: 'right', KeyW: 'jump', KeyS: 'pipe', ShiftLeft: 'run', KeyQ: 'special' };
-const actionKeys = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'jump', ArrowUp: 'jump', KeyW: 'jump', KeyF: 'fire', KeyX: 'fire', KeyR: 'mount', ArrowDown: 'pipe', KeyS: 'pipe', KeyE: 'special' };
+const actionKeys = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', Space: 'jump', ArrowUp: 'jump', KeyW: 'jump', KeyF: 'fire', KeyX: 'fire', KeyC: 'special', KeyR: 'mount', ArrowDown: 'pipe', KeyS: 'pipe' };
 let lastTime = 0, accumulator = 0, pendingConfirmation = null, lastHudTime = -1;
 const sceneEffects = new SceneEffects();
 const frameRateMeter = new FrameRateMeter(), frameRateOutput = $('#frame-rate');
@@ -131,7 +126,7 @@ let character = DEFAULT_CHARACTER, customCharacters = [], selectedCustomCharacte
 const selectedAppearance = () => customCharacters.find(entry => entry.id === selectedCustomCharacter)?.appearance || null;
 const characterPortraits = {};
 let room = null, networkLevel = null, remotePacket = {}, remoteTaps = {}, guestPresent = false, roomBusy = false;
-const tapCounts = { jump: 0, fire: 0, mount: 0, pipe: 0, special: 0 };
+const tapCounts = { jump: 0, fire: 0, special: 0, mount: 0, pipe: 0 };
 let lastRoomFrame = -1;
 try {
   const raw = localStorage.getItem(STORAGE);
@@ -819,38 +814,21 @@ $('#import-file').addEventListener('change', async event => {
   } catch (error) { toast(error instanceof SyntaxError ? 'Dit bestand bevat geen geldig level. Kies een .bravios.json-bestand.' : error.message); }
   event.target.value = '';
 });
-function playGameCues(events) {
-  for (const event of events) {
-    if (adventureIndex !== null && adventure.lives === 0 && ['dead', 'pinballdead'].includes(event)) continue;
-    audio.play(event);
-    if (room?.role === 'host') {
-      roomAudioCues.push({ at: performance.now(), entry: [++roomAudioSequence, event] });
-      if (roomAudioCues.length > 24) roomAudioCues.shift();
-    }
-  }
+function unlockAudio() {
+  if (!sound) return;
+  try { audioContext ||= new (window.AudioContext || window.webkitAudioContext)(); audioContext.resume(); } catch { /* Sound is optional. */ }
 }
-function playRoomCues(snapshot) {
-  if (!Array.isArray(snapshot.audioCues)) return;
-  for (const entry of snapshot.audioCues.slice(-24)) {
-    if (!Array.isArray(entry) || !Number.isSafeInteger(entry[0]) || entry[0] <= heardRoomAudio) continue;
-    heardRoomAudio = entry[0];
-    audio.play(entry[1]);
-  }
+function playSound(event) {
+  if (!sound || !audioContext) return;
+  const melodies = { coin: [880, 1320], jump: [280, 440], spring: [320, 660, 880], parachute: [330, 550, 770], stomp: [160, 100], break: [120, 80], powerup: [440, 550, 660, 880], star: [660, 880, 1100, 1320], rainbow: [523, 659, 784, 1046, 1318, 1568], rainbowfart: [130, 165, 220, 330, 523, 784], bell: [1568, 2093, 1568], pipe: [440, 330, 220], catinstinct: [740, 988], catrescue: [440, 880], rainbowrescue: [659, 1046], bubbleshoot: [420, 650], rift: [220, 440, 880, 1320], rocketintro: [523, 659, 784, 1046], rockettick: [660], rocketlaunch: [110, 220, 440, 880], rocketdetach: [880, 660], reverse: [880, 740, 659, 440, 523, 784], bubblecatch: [550, 880, 1100], shoot: [240, 130], freeze: [1200, 900, 1500], hammer: [180, 260], explode: [90, 65, 45], respawn: [440, 660], cave: [440, 330, 220], key: [880, 1100, 1320], unlock: [330, 660, 990], rockland: [110, 75], helpergift: [523, 659, 784, 1046], helmet: [330, 440, 660], mount: [330, 490], dismount: [490, 330], robotjump: [100, 160], tongue: [220, 180], hurt: [190, 140], dead: [330, 280, 220, 140], win: [523, 659, 784, 1046] };
+  const notes = melodies[event] || [];
+  notes.forEach((hz, i) => {
+    const oscillator = audioContext.createOscillator(), gain = audioContext.createGain(), at = audioContext.currentTime + i * .09;
+    oscillator.type = 'triangle'; oscillator.frequency.setValueAtTime(hz, at); gain.gain.setValueAtTime(.0001, at); gain.gain.exponentialRampToValueAtTime(.09, at + .01); gain.gain.exponentialRampToValueAtTime(.0001, at + .13);
+    oscillator.connect(gain); gain.connect(audioContext.destination); oscillator.start(at); oscillator.stop(at + .15);
+  });
 }
-function updateWorldAudio() {
-  const playing = game?.state === 'playing';
-  const keepTrack = playing || game?.state === 'paused';
-  audio.setMusic(keepTrack ? worldMusic(game) : null, playing && !document.hidden);
-  if (!playing || document.hidden || game.getHim?.countdown > 0) return;
-  const underwater = isWaterTheme(game.theme);
-  if (underwater && !audioUnderwater) audio.play('dive');
-  audioUnderwater = underwater;
-}
-function resetInput() {
-  controllerInput = raviSecondPad = emptyGamepadControls();
-  keys.clear(); touchKeys.clear(); pendingActions.clear(); raviSecondActions.clear();
-  input = emptyGamepadControls();
-}
+function resetInput() { controllerInput = emptyGamepadControls(); keys.clear(); touchKeys.clear(); pendingActions.clear(); input = { left: false, right: false, jump: false, fire: false, special: false, mount: false, pipe: false }; }
 function queueAction(action) {
   if (action === 'left' || action === 'right') pendingActions.delete(action === 'left' ? 'right' : 'left');
   pendingActions.add(action);
@@ -858,18 +836,7 @@ function queueAction(action) {
 }
 function updateInput() {
   const touches = [...touchKeys.values()];
-  const split = game?.ravi && game.players;
-  const pressed = (arrow, letter) => keys.has(arrow) || !split && keys.has(letter);
-  input = {
-    left: pressed('ArrowLeft', 'KeyA') || touches.includes('left'),
-    right: pressed('ArrowRight', 'KeyD') || touches.includes('right'),
-    jump: pressed('ArrowUp', 'KeyW') || keys.has('Space') || touches.includes('jump'),
-    run: pressed('ShiftRight', 'ShiftLeft') || touches.includes('run'),
-    fire: keys.has('KeyF') || keys.has('KeyX') || touches.includes('fire'),
-    mount: keys.has('KeyR') || keys.has('ArrowDown') || touches.includes('mount'),
-    pipe: pressed('ArrowDown', 'KeyS') || touches.includes('pipe'),
-    crouch: touches.includes('crouch')
-  };
+  input = { left: keys.has('ArrowLeft') || keys.has('KeyA') || touches.includes('left'), right: keys.has('ArrowRight') || keys.has('KeyD') || touches.includes('right'), jump: keys.has('Space') || keys.has('ArrowUp') || keys.has('KeyW') || touches.includes('jump'), fire: keys.has('KeyF') || keys.has('KeyX') || touches.includes('fire'), special: keys.has('KeyC') || touches.includes('special'), mount: keys.has('KeyR') || keys.has('ArrowDown') || touches.includes('mount'), pipe: keys.has('ArrowDown') || keys.has('KeyS') || touches.includes('pipe') };
   for (const action of Object.keys(controllerInput)) input[action] ||= controllerInput[action];
   input.special ||= keys.has('KeyE') || touches.includes('special');
 }
@@ -901,6 +868,7 @@ function updatePowers() {
   if (p?.cat) powers.push(p.instinct > 0 ? '🐱 Jachtinstinct neemt even over!' : '🐱 Kat · hoge sprong & redding uit gaten');
   if (game?.reversed) powers.push(game.reverseReturnPipe ? 'Achterstevoren · terug naar de startvlag via de nieuwe buis · ↓ / S' : 'Achterstevoren · de finish staat nu bij de oude start!');
   if (p?.bubblegun) powers.push('Bubblegun · F / X · vang tegenstanders in luchtbellen');
+  if (p?.character === 'vesper') powers.push(p.riftCooldown > 0 ? `☄ Kometenstreep · C · ${p.riftCooldown.toFixed(1)} s` : '☄ Kometenstreep klaar · C');
   if (p?.fire) powers.push('✿ Vuurballen · F / X');
   if (p?.ice) powers.push('❄ IJsballen · F / X');
   if (p?.rocketStage) powers.push(p.rocketStage === 'fuse' ? `Jetpack · ${rocketCountdown(p)} · klaar voor de lancering!` : 'Jetpack · lancering naar boven!');
@@ -910,11 +878,15 @@ function updatePowers() {
   if (p?.mounted?.kind === 'dolphin' || p?.mounted?.kind === 'seahorse') powers.push('R / ↓: afstappen · springen: omhoog · S: omlaag' + (p.mounted.kind==='seahorse' ? ' · F / X: wegblazen' : ''));
   if (isWaterTheme(game?.theme)) powers.push('≈ Houd springen vast om omhoog te zwemmen');
   const status = powers.join(' · ');
-  if ($('#power-status').textContent !== status) setHUDText($('#power-status'), status);
-  setHUDHidden($('#power-status'), !status);
-  setHUDHidden($('#touch-fire'), !p?.fire && !p?.ice && !p?.bubblegun && p?.mounted?.kind !== 'seahorse');
-  setHUDText($('#touch-fire'), p?.bubblegun ? 'Bellen ○' : p?.ice ? 'IJs ❄' : 'Vuur ●');
-  setHUDAttribute($('#touch-fire'), 'aria-label', p?.bubblegun ? 'Schiet een luchtbel' : p?.ice ? 'Gooi een ijsbal' : 'Gooi een vuurbal');
+  if ($('#power-status').textContent !== status) $('#power-status').textContent = status;
+  $('#power-status').hidden = !status;
+  $('#touch-fire').hidden = !p?.fire && !p?.ice && !p?.bubblegun;
+  $('#touch-fire').textContent = p?.bubblegun ? 'Bellen ○' : p?.ice ? 'IJs ❄' : 'Vuur ●';
+  $('#touch-fire').setAttribute('aria-label', p?.bubblegun ? 'Schiet een luchtbel' : p?.ice ? 'Gooi een ijsbal' : 'Gooi een vuurbal');
+  const special = $('#touch-special');
+  special.hidden = p?.character !== 'vesper';
+  special.disabled = (p?.riftCooldown || 0) > 0;
+  special.textContent = p?.riftCooldown > 0 ? `${p.riftCooldown.toFixed(1)} s` : 'Streep ✦';
   const shell = game && nearbyShell(game);
   setHUDHidden($('#touch-mount'), !shell && !game?.dinos.some(d => d.alive));
   setHUDText($('#touch-mount'), shell ? 'Helm ↓' : p?.mounted ? 'Afstap ↓' : 'Dino ↓');
@@ -968,7 +940,7 @@ function startGame() {
     if (room) {
       game.players[0].appearance = normalizeAppearance(selectedAppearance());
       game.players[1].appearance = normalizeAppearance(remotePacket.appearance);
-    } else { game.player.appearance = normalizeAppearance(selectedAppearance()); game.player.character = character; }
+    } else { game.player.character = character; game.player.appearance = normalizeAppearance(selectedAppearance()); }
     if (wonderlandIndex !== null) prepareWonderlandGame(game, wonderlandIndex);
     if (adventureIndex !== null) {
       if (adventureLaunching) {
@@ -1460,42 +1432,17 @@ async function enterRoom(action, code = '', sourceLevel = level, mode = null) {
     const result = await roomRequest(action === 'create' ? { action, level: sharedLevel, mode, ...identity } : { action, code, mode, ...identity });
     networkLevel = action === 'create' ? sharedLevel : validateLevel(result.level);
     guestPresent = false; remotePacket = {}; remoteTaps = {}; lastRoomFrame = -1;
-    roomAudioSequence = 0;
-    heardRoomAudio = Number.isSafeInteger(result.snapshot?.audioCues?.at?.(-1)?.[0]) ? result.snapshot.audioCues.at(-1)[0] : 0;
-    Object.assign(tapCounts, { jump: 0, fire: 0, mount: 0, pipe: 0, special: 0 });
-    const isRace = result.mode === 'get-him';
-    if (isRace) {
-      game = createGame(networkLevel, { character });
-      game.player.appearance = normalizeAppearance(selectedAppearance());
-      game.state = 'waiting';
-    } else {
-      game = result.snapshot ? unpackCoopGame(result.snapshot) : createCoopGame(networkLevel, action === 'create' ? character : result.character);
-      if (!result.snapshot) game.state = 'waiting';
-      if (action === 'join') game.player = game.players[1];
-      else game.players[0].appearance = normalizeAppearance(selectedAppearance());
-    }
-    room = new RoomConnection({ code: result.code, token: result.token, role: result.role, mode: result.mode, race: result.race },
-      () => {
-        if (room.role === 'guest') return { input: { ...input, appearance: selectedAppearance(), taps: { ...tapCounts } } };
-        if (isRace && (!game.getHim || room.race.finished)) return {};
-        const recent = performance.now() - 1200;
-        const audioCues = roomAudioCues.filter(cue => cue.at >= recent).map(cue => cue.entry);
-        return { snapshot: { ...packCoopGame(game), audioCues } };
-      },
-      receiveRoom, error => {
-        const message = error.message || 'De verbinding is verbroken. Maak een nieuwe kamer.';
-        if (isRace) getHimDisconnected(message);
-        else { stopGame(); toast(message); }
-      });
-    prepareGameUI();
-    if (isRace) {
-      $('#room-dialog').close();
-      raceLobby.openRoom(room, networkLevel.name);
-    } else {
-      showRoom();
-      $('#room-message').textContent = room.role === 'host' ? 'Wachten op de tweede speler…' : 'Je bent aangesloten. De andere speler start het avontuur.';
-      $('#start-room').disabled = true;
-    }
+    Object.assign(tapCounts, { jump: 0, fire: 0, special: 0, mount: 0, pipe: 0 });
+    game = result.snapshot ? unpackCoopGame(result.snapshot) : createCoopGame(networkLevel, action === 'create' ? character : result.character);
+    if (!result.snapshot) game.state = 'waiting';
+    if (action === 'join') game.player = game.players[1];
+    else game.players[0].appearance = normalizeAppearance(selectedAppearance());
+    room = new RoomConnection(result,
+      () => room.role === 'host' ? { snapshot: packCoopGame(game) } : { input: { ...input, appearance: selectedAppearance(), taps: { ...tapCounts } } },
+      receiveRoom, error => { stopGame(); toast(error.message || 'De verbinding is verbroken. Maak een nieuwe kamer.'); });
+    prepareGameUI(); showRoom();
+    $('#room-message').textContent = room.role === 'host' ? 'Wachten op de tweede speler…' : 'Je bent aangesloten. De andere speler start het avontuur.';
+    $('#start-room').disabled = true;
     room.poll();
   } catch (error) {
     if (mode === 'get-him') raceLobby.error(error.message);
@@ -1533,13 +1480,7 @@ document.addEventListener('keydown', event => {
   if (!event.ctrlKey && !event.metaKey && event.code === 'KeyH') { toggleInterface(); return; }
   if (event.code === 'Escape') { togglePause(); return; }
   if (game) {
-    if (game.ravi && game.players && Object.hasOwn(raviSecondKeys, event.code)) {
-      event.preventDefault();
-      if (!keys.has(event.code)) raviSecondActions.add(raviSecondKeys[event.code]);
-      keys.add(event.code);
-      return;
-    }
-    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS', 'KeyF', 'KeyX', 'KeyR', 'KeyE', 'Space', 'ShiftLeft', 'ShiftRight'].includes(event.code)) {
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyC', 'KeyD', 'KeyW', 'KeyS', 'KeyF', 'KeyX', 'KeyR', 'Space'].includes(event.code)) {
       event.preventDefault();
       if (game.state === 'playing' && !keys.has(event.code) && actionKeys[event.code]) queueAction(actionKeys[event.code]);
       if (game.state === 'playing' && !keys.has(event.code) && event.code === 'ArrowDown') queueAction('mount');
@@ -1555,15 +1496,7 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('keyup', event => { keys.delete(event.code); updateInput(); });
 for (const button of $$('[data-key]')) {
-  button.addEventListener('pointerdown', event => {
-    if (!game || game.state !== 'playing') return;
-    event.preventDefault(); button.setPointerCapture(event.pointerId);
-    const key = button.dataset.key;
-    touchKeys.set(event.pointerId, key);
-    if (key.startsWith('p2-')) raviSecondActions.add(key.slice(3));
-    else if (['left', 'right', 'jump', 'fire', 'mount', 'pipe', 'special', 'crouch'].includes(key)) queueAction(key);
-    updateInput();
-  });
+  button.addEventListener('pointerdown', event => { if (!game || game.state !== 'playing') return; event.preventDefault(); button.setPointerCapture(event.pointerId); touchKeys.set(event.pointerId, button.dataset.key); if (['left', 'right', 'jump', 'fire', 'special', 'mount', 'pipe'].includes(button.dataset.key)) queueAction(button.dataset.key); updateInput(); });
   const release = event => { touchKeys.delete(event.pointerId); updateInput(); };
   button.addEventListener('pointerup', release); button.addEventListener('pointercancel', release); button.addEventListener('lostpointercapture', release);
 }
@@ -1621,7 +1554,7 @@ function pollController() {
   }
   updateInput();
   if (game?.state === 'playing') {
-    for (const action of sample.pressed) if (['left', 'right', 'jump', 'fire', 'mount', 'pipe'].includes(action)) queueAction(action);
+    for (const action of sample.pressed) if (['left', 'right', 'jump', 'fire', 'special', 'mount', 'pipe'].includes(action)) queueAction(action);
   }
 }
 function animate(timestamp) {
