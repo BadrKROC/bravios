@@ -365,5 +365,54 @@ export const CHARACTER_CATALOG = [
         "frame": "idle"
       }
     }
+  },
+  {
+    "id": "punisher",
+    "name": "The Punisher",
+    "portrait": "gameplay/characters/punisher/images/portrait.png",
+    "settings": {
+      "2d": {
+        "parachute": true,
+        "runAnimation": "frames",
+        "balance": {
+          "health": 4,
+          "power": 6
+        }
+      }
+    },
+    "views": {
+      "side": {
+        "poses": {
+          "idle": "gameplay/characters/punisher/images/platform/idle.png",
+          "side": "gameplay/characters/punisher/images/platform/idle.png",
+          "run": "gameplay/characters/punisher/images/platform/run.png",
+          "jump": "gameplay/characters/punisher/images/platform/jump.png",
+          "victory": "gameplay/characters/punisher/images/platform/jump.png",
+          "land": "gameplay/characters/punisher/images/platform/land.png",
+          "ride": "gameplay/characters/punisher/images/platform/ride.png",
+          "run-1": "gameplay/characters/punisher/images/platform/run-1.png",
+          "run-2": "gameplay/characters/punisher/images/platform/run-2.png",
+          "run-3": "gameplay/characters/punisher/images/platform/run-3.png",
+          "run-4": "gameplay/characters/punisher/images/platform/run.png"
+        },
+        "frame": "side"
+      },
+      "front": {
+        "poses": {
+          "idle": "gameplay/characters/punisher/images/platform/idle.png",
+          "side": "gameplay/characters/punisher/images/platform/idle.png",
+          "run": "gameplay/characters/punisher/images/platform/run.png",
+          "jump": "gameplay/characters/punisher/images/platform/jump.png",
+          "victory": "gameplay/characters/punisher/images/platform/jump.png",
+          "land": "gameplay/characters/punisher/images/platform/land.png",
+          "ride": "gameplay/characters/punisher/images/platform/ride.png",
+          "run-1": "gameplay/characters/punisher/images/platform/run-1.png",
+          "run-2": "gameplay/characters/punisher/images/platform/run-2.png",
+          "run-3": "gameplay/characters/punisher/images/platform/run-3.png",
+          "run-4": "gameplay/characters/punisher/images/platform/run.png"
+        },
+        "frame": "idle"
+      }
+    }
   }
 ];
