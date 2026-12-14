@@ -1,7 +1,7 @@
 Je Bravios-karakter inleveren
 
 1. Sla je karakter op. Gebruik de Bravios-map waarin je het gemaakt hebt.
-2. Pak het hele inleverpakket uit in Downloads.
+2. Open na het bijwerken van je Bravios-map de map karakter-inleveren.
 3. Dubbelklik op inleveren.bat (Windows) of mac/inleveren.command (Mac).
    Vraagt het script om een map? Kopieer het volledige pad naar je bestaande
    Bravios-map uit Verkenner of Finder en plak het in het venster.
