@@ -340,5 +340,67 @@ export const CHARACTER_CATALOG = [
         "frame": "idle"
       }
     }
+  },
+  {
+    "callbacks": {
+      "onSpecial": "gebruikKracht"
+    },
+    "id": "pluis",
+    "name": "Pluis",
+    "portrait": "gameplay/characters/pluis/images/portrait.png",
+    "settings": {
+      "2d": {
+        "parachute": false,
+        "runAnimation": "frames",
+        "balance": {
+          "health": 6,
+          "power": 4
+        }
+      }
+    },
+    "views": {
+      "side": {
+        "poses": {
+          "idle": "gameplay/characters/pluis/images/platform/idle.png",
+          "side": "gameplay/characters/pluis/images/platform/side.png",
+          "run": "gameplay/characters/pluis/images/platform/run.png",
+          "jump": "gameplay/characters/pluis/images/platform/jump.png",
+          "victory": "gameplay/characters/pluis/images/platform/victory.png",
+          "land": "gameplay/characters/pluis/images/platform/land.png",
+          "ride": "gameplay/characters/pluis/images/platform/ride.png",
+          "walk": "gameplay/characters/pluis/images/platform/walk.png",
+          "walk-1": "gameplay/characters/pluis/images/platform/walk-1.png",
+          "walk-2": "gameplay/characters/pluis/images/platform/walk-2.png",
+          "walk-3": "gameplay/characters/pluis/images/platform/walk-3.png",
+          "walk-4": "gameplay/characters/pluis/images/platform/walk-4.png",
+          "run-1": "gameplay/characters/pluis/images/platform/run-1.png",
+          "run-2": "gameplay/characters/pluis/images/platform/run-2.png",
+          "run-3": "gameplay/characters/pluis/images/platform/run-3.png",
+          "run-4": "gameplay/characters/pluis/images/platform/run-4.png"
+        },
+        "frame": "side"
+      },
+      "front": {
+        "poses": {
+          "idle": "gameplay/characters/pluis/images/platform/idle.png",
+          "side": "gameplay/characters/pluis/images/platform/side.png",
+          "run": "gameplay/characters/pluis/images/platform/run.png",
+          "jump": "gameplay/characters/pluis/images/platform/jump.png",
+          "victory": "gameplay/characters/pluis/images/platform/victory.png",
+          "land": "gameplay/characters/pluis/images/platform/land.png",
+          "ride": "gameplay/characters/pluis/images/platform/ride.png",
+          "walk": "gameplay/characters/pluis/images/platform/walk.png",
+          "walk-1": "gameplay/characters/pluis/images/platform/walk-1.png",
+          "walk-2": "gameplay/characters/pluis/images/platform/walk-2.png",
+          "walk-3": "gameplay/characters/pluis/images/platform/walk-3.png",
+          "walk-4": "gameplay/characters/pluis/images/platform/walk-4.png",
+          "run-1": "gameplay/characters/pluis/images/platform/run-1.png",
+          "run-2": "gameplay/characters/pluis/images/platform/run-2.png",
+          "run-3": "gameplay/characters/pluis/images/platform/run-3.png",
+          "run-4": "gameplay/characters/pluis/images/platform/run-4.png"
+        },
+        "frame": "idle"
+      }
+    }
   }
 ];
