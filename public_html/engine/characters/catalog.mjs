@@ -262,154 +262,80 @@ export const CHARACTER_CATALOG = [
     }
   },
   {
-    "model3d": {
-      "file": "gameplay/characters/blubbermonster/3d/model.glb"
-    },
-    "id": "blubbermonster",
-    "name": "Blubbermonster",
-    "portrait": "gameplay/characters/blubbermonster/images/portrait.png",
-    "settings": {
-      "2d": {
-        "parachute": true,
-        "runAnimation": "frames",
-        "balance": {
-          "health": 6,
-          "power": 4
-        }
-      }
-    },
+    "id": "destroyer",
+    "name": "Destroyer",
+    "portrait": "gameplay/characters/destroyer/images/portrait.png",
     "views": {
       "side": {
         "poses": {
-          "idle": "gameplay/characters/blubbermonster/images/platform/idle.png",
-          "side": "gameplay/characters/blubbermonster/images/platform/side.png",
-          "run": "gameplay/characters/blubbermonster/images/platform/run.png",
-          "jump": "gameplay/characters/blubbermonster/images/platform/jump.png",
-          "victory": "gameplay/characters/blubbermonster/images/platform/victory.png",
-          "land": "gameplay/characters/blubbermonster/images/platform/land.png",
-          "ride": "gameplay/characters/blubbermonster/images/platform/ride.png",
-          "walk": "gameplay/characters/blubbermonster/images/platform/walk.png",
-          "walk-1": "gameplay/characters/blubbermonster/images/platform/walk-1.png",
-          "walk-2": "gameplay/characters/blubbermonster/images/platform/walk-2.png",
-          "walk-3": "gameplay/characters/blubbermonster/images/platform/walk-3.png",
-          "walk-4": "gameplay/characters/blubbermonster/images/platform/walk-4.png",
-          "run-1": "gameplay/characters/blubbermonster/images/platform/run-1.png",
-          "run-2": "gameplay/characters/blubbermonster/images/platform/run-2.png",
-          "run-3": "gameplay/characters/blubbermonster/images/platform/run-3.png",
-          "run-4": "gameplay/characters/blubbermonster/images/platform/run-4.png"
+          "idle": "gameplay/characters/destroyer/images/platform/idle.png",
+          "side": "gameplay/characters/destroyer/images/platform/side.png",
+          "run": "gameplay/characters/destroyer/images/platform/run.png",
+          "jump": "gameplay/characters/destroyer/images/platform/jump.png",
+          "victory": "gameplay/characters/destroyer/images/platform/victory.png",
+          "land": "gameplay/characters/destroyer/images/platform/land.png",
+          "ride": "gameplay/characters/destroyer/images/platform/ride.png",
+          "run-1": "gameplay/characters/destroyer/images/platform/run-1.png",
+          "run-2": "gameplay/characters/destroyer/images/platform/run-2.png",
+          "run-3": "gameplay/characters/destroyer/images/platform/run-3.png",
+          "run-4": "gameplay/characters/destroyer/images/platform/run-4.png"
         },
         "frame": "side"
       },
       "front": {
         "poses": {
-          "idle": "gameplay/characters/blubbermonster/images/platform/idle.png",
-          "side": "gameplay/characters/blubbermonster/images/platform/side.png",
-          "run": "gameplay/characters/blubbermonster/images/platform/run.png",
-          "jump": "gameplay/characters/blubbermonster/images/platform/jump.png",
-          "victory": "gameplay/characters/blubbermonster/images/platform/victory.png",
-          "land": "gameplay/characters/blubbermonster/images/platform/land.png",
-          "ride": "gameplay/characters/blubbermonster/images/platform/ride.png",
-          "walk": "gameplay/characters/blubbermonster/images/platform/walk.png",
-          "walk-1": "gameplay/characters/blubbermonster/images/platform/walk-1.png",
-          "walk-2": "gameplay/characters/blubbermonster/images/platform/walk-2.png",
-          "walk-3": "gameplay/characters/blubbermonster/images/platform/walk-3.png",
-          "walk-4": "gameplay/characters/blubbermonster/images/platform/walk-4.png",
-          "run-1": "gameplay/characters/blubbermonster/images/platform/run-1.png",
-          "run-2": "gameplay/characters/blubbermonster/images/platform/run-2.png",
-          "run-3": "gameplay/characters/blubbermonster/images/platform/run-3.png",
-          "run-4": "gameplay/characters/blubbermonster/images/platform/run-4.png"
+          "idle": "gameplay/characters/destroyer/images/platform/idle.png",
+          "side": "gameplay/characters/destroyer/images/platform/side.png",
+          "run": "gameplay/characters/destroyer/images/platform/run.png",
+          "jump": "gameplay/characters/destroyer/images/platform/jump.png",
+          "victory": "gameplay/characters/destroyer/images/platform/victory.png",
+          "land": "gameplay/characters/destroyer/images/platform/land.png",
+          "ride": "gameplay/characters/destroyer/images/platform/ride.png",
+          "run-1": "gameplay/characters/destroyer/images/platform/run-1.png",
+          "run-2": "gameplay/characters/destroyer/images/platform/run-2.png",
+          "run-3": "gameplay/characters/destroyer/images/platform/run-3.png",
+          "run-4": "gameplay/characters/destroyer/images/platform/run-4.png"
         },
         "frame": "idle"
       }
     }
   },
   {
-    "id": "pinball",
-    "name": "Pinball",
-    "portrait": "gameplay/characters/pinball/images/ball.png",
-    "settings": {
-      "2d": {
-        "parachute": false,
-        "runAnimation": "frames",
-        "balance": {
-          "health": 5,
-          "power": 5
-        }
-      }
-    },
+    "id": "vesper",
+    "name": "Vesper",
+    "portrait": "gameplay/characters/vesper/images/portrait.png",
     "views": {
       "side": {
         "poses": {
-          "idle": "gameplay/characters/pinball/images/ball.png",
-          "side": "gameplay/characters/pinball/images/ball.png",
-          "run": "gameplay/characters/pinball/images/ball.png",
-          "jump": "gameplay/characters/pinball/images/ball.png",
-          "victory": "gameplay/characters/pinball/images/ball.png",
-          "land": "gameplay/characters/pinball/images/ball.png",
-          "ride": "gameplay/characters/pinball/images/ball.png",
-          "walk": "gameplay/characters/pinball/images/ball.png"
+          "idle": "gameplay/characters/vesper/images/platform/idle.png",
+          "side": "gameplay/characters/vesper/images/platform/side.png",
+          "run": "gameplay/characters/vesper/images/platform/run.png",
+          "jump": "gameplay/characters/vesper/images/platform/jump.png",
+          "victory": "gameplay/characters/vesper/images/platform/victory.png",
+          "land": "gameplay/characters/vesper/images/platform/land.png",
+          "ride": "gameplay/characters/vesper/images/platform/ride.png",
+          "run-1": "gameplay/characters/vesper/images/platform/run-1.png",
+          "run-2": "gameplay/characters/vesper/images/platform/run-2.png",
+          "run-3": "gameplay/characters/vesper/images/platform/run-3.png",
+          "run-4": "gameplay/characters/vesper/images/platform/run-4.png",
+          "dash": "gameplay/characters/vesper/images/platform/dash.png"
         },
         "frame": "side"
       },
       "front": {
         "poses": {
-          "idle": "gameplay/characters/pinball/images/ball.png",
-          "side": "gameplay/characters/pinball/images/ball.png",
-          "run": "gameplay/characters/pinball/images/ball.png",
-          "jump": "gameplay/characters/pinball/images/ball.png",
-          "victory": "gameplay/characters/pinball/images/ball.png",
-          "land": "gameplay/characters/pinball/images/ball.png",
-          "ride": "gameplay/characters/pinball/images/ball.png",
-          "walk": "gameplay/characters/pinball/images/ball.png"
-        },
-        "frame": "idle"
-      }
-    }
-  },
-  {
-    "id": "punisher",
-    "name": "The Punisher",
-    "portrait": "gameplay/characters/punisher/images/portrait.png",
-    "settings": {
-      "2d": {
-        "parachute": true,
-        "runAnimation": "frames",
-        "balance": {
-          "health": 4,
-          "power": 6
-        }
-      }
-    },
-    "views": {
-      "side": {
-        "poses": {
-          "idle": "gameplay/characters/punisher/images/platform/idle.png",
-          "side": "gameplay/characters/punisher/images/platform/idle.png",
-          "run": "gameplay/characters/punisher/images/platform/run.png",
-          "jump": "gameplay/characters/punisher/images/platform/jump.png",
-          "victory": "gameplay/characters/punisher/images/platform/jump.png",
-          "land": "gameplay/characters/punisher/images/platform/land.png",
-          "ride": "gameplay/characters/punisher/images/platform/ride.png",
-          "run-1": "gameplay/characters/punisher/images/platform/run-1.png",
-          "run-2": "gameplay/characters/punisher/images/platform/run-2.png",
-          "run-3": "gameplay/characters/punisher/images/platform/run-3.png",
-          "run-4": "gameplay/characters/punisher/images/platform/run.png"
-        },
-        "frame": "side"
-      },
-      "front": {
-        "poses": {
-          "idle": "gameplay/characters/punisher/images/platform/idle.png",
-          "side": "gameplay/characters/punisher/images/platform/idle.png",
-          "run": "gameplay/characters/punisher/images/platform/run.png",
-          "jump": "gameplay/characters/punisher/images/platform/jump.png",
-          "victory": "gameplay/characters/punisher/images/platform/jump.png",
-          "land": "gameplay/characters/punisher/images/platform/land.png",
-          "ride": "gameplay/characters/punisher/images/platform/ride.png",
-          "run-1": "gameplay/characters/punisher/images/platform/run-1.png",
-          "run-2": "gameplay/characters/punisher/images/platform/run-2.png",
-          "run-3": "gameplay/characters/punisher/images/platform/run-3.png",
-          "run-4": "gameplay/characters/punisher/images/platform/run.png"
+          "idle": "gameplay/characters/vesper/images/platform/idle.png",
+          "side": "gameplay/characters/vesper/images/platform/side.png",
+          "run": "gameplay/characters/vesper/images/platform/run.png",
+          "jump": "gameplay/characters/vesper/images/platform/jump.png",
+          "victory": "gameplay/characters/vesper/images/platform/victory.png",
+          "land": "gameplay/characters/vesper/images/platform/land.png",
+          "ride": "gameplay/characters/vesper/images/platform/ride.png",
+          "run-1": "gameplay/characters/vesper/images/platform/run-1.png",
+          "run-2": "gameplay/characters/vesper/images/platform/run-2.png",
+          "run-3": "gameplay/characters/vesper/images/platform/run-3.png",
+          "run-4": "gameplay/characters/vesper/images/platform/run-4.png",
+          "dash": "gameplay/characters/vesper/images/platform/dash.png"
         },
         "frame": "idle"
       }

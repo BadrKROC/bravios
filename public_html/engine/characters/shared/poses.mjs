@@ -19,8 +19,9 @@ export function rollingPose(poses, settings, pose) {
   return settings.runAnimation === 'roll' && !animationFrames(poses, 'run').length && !!pose.running && !pose.airborne && !pose.won && !(pose.landing > .04);
 }
 
-export function characterPose(poses, { won = false, landing = 0, airborne = false, walking = false, running = false, front = false, time = 0, reducedMotion = false } = {}) {
+export function characterPose(poses, { won = false, landing = 0, airborne = false, running = false, front = false, time = 0, reducedMotion = false, dashing = false } = {}) {
   if (won) return 'victory';
+  if (poses.dash && dashing) return 'dash';
   if (landing > .04) return 'land';
   if (airborne) return 'jump';
   if (!walking && !running) {
