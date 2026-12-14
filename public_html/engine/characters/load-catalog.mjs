@@ -28,7 +28,11 @@ export async function loadCharacterCatalog(readJSON, modelAvailable = async () =
       if (frames.length > 64 || frames.some((key, index) => key !== `${action}-${index + 1}`)) fail(`Nummer ${action}-frames aaneengesloten vanaf ${action}-1 (maximaal 64).`);
       for (const pose of frames) poses[pose] = image(config.poses[pose]);
     }
-    if (Object.hasOwn(config.poses || {}, 'dash')) poses.dash = image(config.poses.dash);
-    return { id: folder, name: config.name.trim(), portrait, views: { side: { poses, frame: 'side' }, front: { poses, frame: 'idle' } } };
+    if (config.poses.dash !== undefined) poses.dash = image(config.poses.dash);
+    const settings = { '2d': normalizeSettings2D(config.settings, fail) };
+    const model = config.model3d ? model3DConfig(config.model3d, `gameplay/characters/${folder}/`) : null;
+    const model3d = model && await modelAvailable(model.file) ? model : null;
+    const callbacks = normalizeCharacterCallbacks(config.callbacks, fail);
+    return { ...(Object.keys(callbacks).length ? { callbacks } : {}), ...(model3d ? { model3d } : {}), id: folder, name: config.name.trim(), portrait, settings, views: { side: { poses, frame: 'side' }, front: { poses, frame: 'idle' } } };
   }));
 }

@@ -14,6 +14,19 @@ function settled(character = 'anton') {
 }
 function steps(game, input, count = 12) { for (let i = 0; i < count; i++) stepGame(game, input); }
 
+test('Vesper kan vanuit solo-spel dashen en gebruikt de dashpose tot de streep voorbij is', () => {
+  const game = createGame(blankLevel(72), { character: 'vesper' });
+  const poses = CHARACTER_PROFILES.vesper.views.side.poses;
+  stepGame(game, { special: true, right: true });
+  assert.ok(game.player.riftTime > 0);
+  assert.ok(game.player.vx > RUN_SPEED);
+  assert.equal(characterPose(poses, { dashing: true, airborne: true }), 'dash');
+  steps(game, {}, 30);
+  stepGame(game, { special: true });
+  assert.ok(game.player.riftCooldown > 0);
+  assert.equal(game.player.riftTime, 0);
+});
+
 test('Anton cycles through idle and all nine added poses when standing, with movement taking priority', () => {
   const poses = CHARACTER_PROFILES.anton.views.side.poses;
   const expected = ['idle', ...Array.from({length:9},(_,i)=>`idle-${i+1}`)];

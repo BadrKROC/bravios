@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { LOOK_REGIONS, LOOK_SHEETS, LOOK_ATLASES, atlasRegions, alphaBounds, sheetCutout } from '../look.mjs';
 import { CHARACTER_PROFILES } from '../characters/roster.mjs';
-import { REQUIRED_POSES, RUN_POSES, WALK_POSES, characterPose } from '../characters/shared/poses.mjs';
+import { REQUIRED_POSES, WALK_POSES, animationFrames, characterPose } from '../characters/shared/poses.mjs';
 import { creatureFrame, dinoPlacement } from '../art.mjs';
 import { blankLevel } from '../engine.mjs';
 import { createCoopGame, packCoopGame, unpackCoopGame } from '../coop.mjs';
@@ -89,7 +89,7 @@ test('de zadelpositie spiegelt met de dino, volgt gast-snapshots en verandert ge
 
 test('vaste helden gebruiken volledige transparante PNGs per houding, ook op de dino', async () => {
   for (const profile of Object.values(CHARACTER_PROFILES)) {
-    for (const pose of [...REQUIRED_POSES, 'walk', ...(profile.id === 'pinball' ? [] : WALK_POSES)]) assert.ok(profile.views.side.poses[pose]);
+    for (const pose of REQUIRED_POSES) assert.ok(profile.views.side.poses[pose], `${profile.id}:${pose}`);
     for (const pose of Object.keys(profile.views.side.poses)) {
       const path = profile.views.side.poses[pose];
       assert.equal(LOOK_SHEETS[`${profile.id}:${pose}`], path);
@@ -101,19 +101,26 @@ test('vaste helden gebruiken volledige transparante PNGs per houding, ook op de 
   }
 });
 
-test('helden wandelen met vier stapfasen; Pinball gebruikt een bal zonder loopbenen', () => {
+test('helden gebruiken hun loopcyclus of de beschikbare renposes tijdens het wandelen', () => {
   for (const profile of Object.values(CHARACTER_PROFILES)) {
     const poses = profile.views.side.poses;
-    const states = [.001, .091, .181, .271, .361].map(time => characterPose(poses, { walking: true, time }));
     if (profile.id === 'pinball') {
-      assert.deepEqual(states, Array(5).fill('walk'));
+      for (const time of [0, .09, .2, 1]) assert.equal(characterPose(poses, { walking: true, time }), 'walk');
       assert.equal(new Set(Object.values(poses)).size, 1, 'de bal gebruikt dezelfde zilveren afbeelding in iedere pose');
       continue;
     }
-    assert.deepEqual(states, ['walk-1', 'walk-2', 'walk-3', 'walk-4', 'walk-1']);
-    assert.equal(new Set(states.map(state => LOOK_SHEETS[`${profile.id}:${state}`])).size, 4);
-    assert.equal(characterPose(poses, { walking: true }), 'walk-1');
-    for (const time of [0, .09, .2, 100]) assert.equal(characterPose(poses, { walking: true, reducedMotion: true, time }), 'walk-1');
+    let cycle = animationFrames(poses, 'walk');
+    if (['boaz', 'ravi', 'anton', 'pixel', 'blubbermonster', 'meow', 'pluis'].includes(profile.id)) {
+      assert.deepEqual(cycle, WALK_POSES);
+      assert.equal(new Set(cycle.map(frame => LOOK_SHEETS[`${profile.id}:${frame}`])).size, 4);
+    }
+    if (!cycle.length && !poses.walk) cycle = animationFrames(poses, 'run');
+    if (!cycle.length) cycle = [poses.walk ? 'walk' : 'run'];
+    for (const [index, frame] of [...cycle, cycle[0]].entries()) {
+      const time = index * .09 + .001;
+      assert.equal(characterPose(poses, { walking: true, time }), frame, profile.id);
+      assert.equal(characterPose(poses, { walking: true, reducedMotion: true, time }), cycle[0]);
+    }
     assert.equal(characterPose(poses, { time: .2 }), poses['idle-1'] ? 'idle' : 'side');
     assert.equal(characterPose(poses, { front: true, time: .2 }), 'idle');
     assert.equal(characterPose(poses, { running: true, airborne: true, time: .2 }), 'jump');

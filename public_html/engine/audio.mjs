@@ -76,6 +76,7 @@ const melodies = {
   catrescue: [440, 880],
   rainbowrescue: [659, 1046],
   bubbleshoot: [420, 650],
+  rift: [220, 440, 880, 1320],
   rocketintro: [523, 659, 784, 1046],
   rockettick: [660],
   rocketlaunch: [110, 220, 440, 880],
