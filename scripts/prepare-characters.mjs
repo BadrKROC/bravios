@@ -61,7 +61,8 @@ export async function discoverCharacters(directory) {
       const frames = animationFrames(poses, action);
       if (new Set(frames.map(pose => imageSizes.get(config.poses[pose]))).size > 1) fail(`De ${action}-frames moeten na verkleinen dezelfde canvasafmetingen hebben (gelijke beeldverhouding).`);
     }
-    profiles.push({ ...profile, portrait, views: { side: { poses, frame: 'side' }, front: { poses, frame: 'idle' } } });
+    if (Object.hasOwn(config.poses || {}, 'dash')) poses.dash = await image(config.poses.dash);
+    profiles.push({ id: config.id, name: config.name.trim(), portrait, views: { side: { poses, frame: 'side' }, front: { poses, frame: 'idle' } } });
   }
   if (!profiles.length) throw new Error('Geen karakters gevonden. Voeg een map met character.json toe.');
   return profiles;
