@@ -262,6 +262,115 @@ export const CHARACTER_CATALOG = [
     }
   },
   {
+    "id": "nova",
+    "name": "Nova",
+    "portrait": "gameplay/characters/nova/images/portrait.png",
+    "settings": {
+      "2d": {
+        "parachute": true,
+        "runAnimation": "frames",
+        "renderScale": 1.2,
+        "balance": {
+          "health": 6,
+          "power": 4
+        }
+      }
+    },
+    "views": {
+      "side": {
+        "poses": {
+          "idle": "gameplay/characters/nova/images/platform/idle.png",
+          "side": "gameplay/characters/nova/images/platform/side.png",
+          "run": "gameplay/characters/nova/images/platform/run.png",
+          "jump": "gameplay/characters/nova/images/platform/jump.png",
+          "victory": "gameplay/characters/nova/images/platform/victory.png",
+          "land": "gameplay/characters/nova/images/platform/land.png",
+          "ride": "gameplay/characters/nova/images/platform/ride.png",
+          "walk": "gameplay/characters/nova/images/platform/walk.png",
+          "walk-1": "gameplay/characters/nova/images/platform/walk-1.png",
+          "walk-2": "gameplay/characters/nova/images/platform/walk-2.png",
+          "walk-3": "gameplay/characters/nova/images/platform/walk-3.png",
+          "walk-4": "gameplay/characters/nova/images/platform/walk-4.png",
+          "run-1": "gameplay/characters/nova/images/platform/run-1.png",
+          "run-2": "gameplay/characters/nova/images/platform/run-2.png",
+          "run-3": "gameplay/characters/nova/images/platform/run-3.png",
+          "run-4": "gameplay/characters/nova/images/platform/run-4.png"
+        },
+        "frame": "side"
+      },
+      "front": {
+        "poses": {
+          "idle": "gameplay/characters/nova/images/platform/idle.png",
+          "side": "gameplay/characters/nova/images/platform/side.png",
+          "run": "gameplay/characters/nova/images/platform/run.png",
+          "jump": "gameplay/characters/nova/images/platform/jump.png",
+          "victory": "gameplay/characters/nova/images/platform/victory.png",
+          "land": "gameplay/characters/nova/images/platform/land.png",
+          "ride": "gameplay/characters/nova/images/platform/ride.png",
+          "walk": "gameplay/characters/nova/images/platform/walk.png",
+          "walk-1": "gameplay/characters/nova/images/platform/walk-1.png",
+          "walk-2": "gameplay/characters/nova/images/platform/walk-2.png",
+          "walk-3": "gameplay/characters/nova/images/platform/walk-3.png",
+          "walk-4": "gameplay/characters/nova/images/platform/walk-4.png",
+          "run-1": "gameplay/characters/nova/images/platform/run-1.png",
+          "run-2": "gameplay/characters/nova/images/platform/run-2.png",
+          "run-3": "gameplay/characters/nova/images/platform/run-3.png",
+          "run-4": "gameplay/characters/nova/images/platform/run-4.png"
+        },
+        "frame": "idle"
+      }
+    }
+  },
+  {
+    "id": "punisher",
+    "name": "The Punisher",
+    "portrait": "gameplay/characters/punisher/images/portrait.png",
+    "settings": {
+      "2d": {
+        "parachute": true,
+        "runAnimation": "frames",
+        "balance": {
+          "health": 4,
+          "power": 6
+        }
+      }
+    },
+    "views": {
+      "side": {
+        "poses": {
+          "idle": "gameplay/characters/punisher/images/platform/idle.png",
+          "side": "gameplay/characters/punisher/images/platform/idle.png",
+          "run": "gameplay/characters/punisher/images/platform/run.png",
+          "jump": "gameplay/characters/punisher/images/platform/jump.png",
+          "victory": "gameplay/characters/punisher/images/platform/jump.png",
+          "land": "gameplay/characters/punisher/images/platform/land.png",
+          "ride": "gameplay/characters/punisher/images/platform/ride.png",
+          "run-1": "gameplay/characters/punisher/images/platform/run-1.png",
+          "run-2": "gameplay/characters/punisher/images/platform/run-2.png",
+          "run-3": "gameplay/characters/punisher/images/platform/run-3.png",
+          "run-4": "gameplay/characters/punisher/images/platform/run.png"
+        },
+        "frame": "side"
+      },
+      "front": {
+        "poses": {
+          "idle": "gameplay/characters/punisher/images/platform/idle.png",
+          "side": "gameplay/characters/punisher/images/platform/idle.png",
+          "run": "gameplay/characters/punisher/images/platform/run.png",
+          "jump": "gameplay/characters/punisher/images/platform/jump.png",
+          "victory": "gameplay/characters/punisher/images/platform/jump.png",
+          "land": "gameplay/characters/punisher/images/platform/land.png",
+          "ride": "gameplay/characters/punisher/images/platform/ride.png",
+          "run-1": "gameplay/characters/punisher/images/platform/run-1.png",
+          "run-2": "gameplay/characters/punisher/images/platform/run-2.png",
+          "run-3": "gameplay/characters/punisher/images/platform/run-3.png",
+          "run-4": "gameplay/characters/punisher/images/platform/run.png"
+        },
+        "frame": "idle"
+      }
+    }
+  },
+  {
     "model3d": {
       "file": "gameplay/characters/meow/3d/model.glb"
     },
@@ -429,55 +538,6 @@ export const CHARACTER_CATALOG = [
     }
   },
   {
-    "id": "punisher",
-    "name": "The Punisher",
-    "portrait": "gameplay/characters/punisher/images/portrait.png",
-    "settings": {
-      "2d": {
-        "parachute": true,
-        "runAnimation": "frames",
-        "balance": {
-          "health": 4,
-          "power": 6
-        }
-      }
-    },
-    "views": {
-      "side": {
-        "poses": {
-          "idle": "gameplay/characters/punisher/images/platform/idle.png",
-          "side": "gameplay/characters/punisher/images/platform/idle.png",
-          "run": "gameplay/characters/punisher/images/platform/run.png",
-          "jump": "gameplay/characters/punisher/images/platform/jump.png",
-          "victory": "gameplay/characters/punisher/images/platform/jump.png",
-          "land": "gameplay/characters/punisher/images/platform/land.png",
-          "ride": "gameplay/characters/punisher/images/platform/ride.png",
-          "run-1": "gameplay/characters/punisher/images/platform/run-1.png",
-          "run-2": "gameplay/characters/punisher/images/platform/run-2.png",
-          "run-3": "gameplay/characters/punisher/images/platform/run-3.png",
-          "run-4": "gameplay/characters/punisher/images/platform/run.png"
-        },
-        "frame": "side"
-      },
-      "front": {
-        "poses": {
-          "idle": "gameplay/characters/punisher/images/platform/idle.png",
-          "side": "gameplay/characters/punisher/images/platform/idle.png",
-          "run": "gameplay/characters/punisher/images/platform/run.png",
-          "jump": "gameplay/characters/punisher/images/platform/jump.png",
-          "victory": "gameplay/characters/punisher/images/platform/jump.png",
-          "land": "gameplay/characters/punisher/images/platform/land.png",
-          "ride": "gameplay/characters/punisher/images/platform/ride.png",
-          "run-1": "gameplay/characters/punisher/images/platform/run-1.png",
-          "run-2": "gameplay/characters/punisher/images/platform/run-2.png",
-          "run-3": "gameplay/characters/punisher/images/platform/run-3.png",
-          "run-4": "gameplay/characters/punisher/images/platform/run.png"
-        },
-        "frame": "idle"
-      }
-    }
-  },
-  {
     "id": "destroyer",
     "name": "Destroyer",
     "portrait": "gameplay/characters/destroyer/images/portrait.png",
@@ -527,60 +587,51 @@ export const CHARACTER_CATALOG = [
     }
   },
   {
-    "id": "nova",
-    "name": "Nova",
-    "portrait": "gameplay/characters/nova/images/portrait.png",
+    "id": "vesper",
+    "name": "Vesper",
+    "portrait": "gameplay/characters/vesper/images/portrait.png",
     "settings": {
       "2d": {
         "parachute": true,
         "runAnimation": "frames",
-        "renderScale": 1.2,
         "balance": {
-          "health": 6,
-          "power": 4
+          "health": 5,
+          "power": 5
         }
       }
     },
     "views": {
       "side": {
         "poses": {
-          "idle": "gameplay/characters/nova/images/platform/idle.png",
-          "side": "gameplay/characters/nova/images/platform/side.png",
-          "run": "gameplay/characters/nova/images/platform/run.png",
-          "jump": "gameplay/characters/nova/images/platform/jump.png",
-          "victory": "gameplay/characters/nova/images/platform/victory.png",
-          "land": "gameplay/characters/nova/images/platform/land.png",
-          "ride": "gameplay/characters/nova/images/platform/ride.png",
-          "walk": "gameplay/characters/nova/images/platform/walk.png",
-          "walk-1": "gameplay/characters/nova/images/platform/walk-1.png",
-          "walk-2": "gameplay/characters/nova/images/platform/walk-2.png",
-          "walk-3": "gameplay/characters/nova/images/platform/walk-3.png",
-          "walk-4": "gameplay/characters/nova/images/platform/walk-4.png",
-          "run-1": "gameplay/characters/nova/images/platform/run-1.png",
-          "run-2": "gameplay/characters/nova/images/platform/run-2.png",
-          "run-3": "gameplay/characters/nova/images/platform/run-3.png",
-          "run-4": "gameplay/characters/nova/images/platform/run-4.png"
+          "idle": "gameplay/characters/vesper/images/platform/idle.png",
+          "side": "gameplay/characters/vesper/images/platform/side.png",
+          "run": "gameplay/characters/vesper/images/platform/run.png",
+          "jump": "gameplay/characters/vesper/images/platform/jump.png",
+          "victory": "gameplay/characters/vesper/images/platform/victory.png",
+          "land": "gameplay/characters/vesper/images/platform/land.png",
+          "ride": "gameplay/characters/vesper/images/platform/ride.png",
+          "run-1": "gameplay/characters/vesper/images/platform/run-1.png",
+          "run-2": "gameplay/characters/vesper/images/platform/run-2.png",
+          "run-3": "gameplay/characters/vesper/images/platform/run-3.png",
+          "run-4": "gameplay/characters/vesper/images/platform/run-4.png",
+          "dash": "gameplay/characters/vesper/images/platform/dash.png"
         },
         "frame": "side"
       },
       "front": {
         "poses": {
-          "idle": "gameplay/characters/nova/images/platform/idle.png",
-          "side": "gameplay/characters/nova/images/platform/side.png",
-          "run": "gameplay/characters/nova/images/platform/run.png",
-          "jump": "gameplay/characters/nova/images/platform/jump.png",
-          "victory": "gameplay/characters/nova/images/platform/victory.png",
-          "land": "gameplay/characters/nova/images/platform/land.png",
-          "ride": "gameplay/characters/nova/images/platform/ride.png",
-          "walk": "gameplay/characters/nova/images/platform/walk.png",
-          "walk-1": "gameplay/characters/nova/images/platform/walk-1.png",
-          "walk-2": "gameplay/characters/nova/images/platform/walk-2.png",
-          "walk-3": "gameplay/characters/nova/images/platform/walk-3.png",
-          "walk-4": "gameplay/characters/nova/images/platform/walk-4.png",
-          "run-1": "gameplay/characters/nova/images/platform/run-1.png",
-          "run-2": "gameplay/characters/nova/images/platform/run-2.png",
-          "run-3": "gameplay/characters/nova/images/platform/run-3.png",
-          "run-4": "gameplay/characters/nova/images/platform/run-4.png"
+          "idle": "gameplay/characters/vesper/images/platform/idle.png",
+          "side": "gameplay/characters/vesper/images/platform/side.png",
+          "run": "gameplay/characters/vesper/images/platform/run.png",
+          "jump": "gameplay/characters/vesper/images/platform/jump.png",
+          "victory": "gameplay/characters/vesper/images/platform/victory.png",
+          "land": "gameplay/characters/vesper/images/platform/land.png",
+          "ride": "gameplay/characters/vesper/images/platform/ride.png",
+          "run-1": "gameplay/characters/vesper/images/platform/run-1.png",
+          "run-2": "gameplay/characters/vesper/images/platform/run-2.png",
+          "run-3": "gameplay/characters/vesper/images/platform/run-3.png",
+          "run-4": "gameplay/characters/vesper/images/platform/run-4.png",
+          "dash": "gameplay/characters/vesper/images/platform/dash.png"
         },
         "frame": "idle"
       }
