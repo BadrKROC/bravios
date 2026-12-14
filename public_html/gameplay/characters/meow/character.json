@@ -3,7 +3,7 @@
   "name": "Meow",
   "portrait": "images/portrait.png",
   "poses": {
-    "idle": "images/platform/idle.png",
+    "idle": "images/portrait.png",
     "side": "images/platform/side.png",
     "run": "images/platform/run.png",
     "run-1": "images/platform/run-1.png",

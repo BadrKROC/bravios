@@ -126,8 +126,8 @@ export function unpackCoopGame(snapshot, index = 1) {
 
 export function remoteControls(packet = {}, previousTaps = {}) {
   const controls = {};
-  for (const key of ['left', 'right', 'jump', 'fire', 'special', 'mount', 'pipe']) controls[key] = packet[key] === true;
-  for (const action of ['jump', 'fire', 'special', 'mount', 'pipe']) {
+  for (const key of ['left', 'right', 'jump', 'run', 'fire', 'mount', 'pipe', 'special']) controls[key] = packet[key] === true;
+  for (const action of ['jump', 'fire', 'mount', 'pipe', 'special']) {
     const count = packet.taps?.[action] || 0;
     if (count !== (previousTaps[action] || 0)) controls[action] = true;
     previousTaps[action] = count;

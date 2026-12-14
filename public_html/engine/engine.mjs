@@ -278,7 +278,11 @@ export function createGame(level, { random = Math.random, character } = {}) {
   const start = structureTiles('start').flatMap(id=>positions(level,id))[0];
   if (!start || !structureTiles('finish').flatMap(id=>positions(level,id)).length) throw new Error('Plaats eerst een startplek én een finishvlag.');
   const tiles = clone(level.tiles);
-  const player = { vineId: null, vineGrip: 0, vineCooldown: 0, inkTime: 0, inkX: 0, inkY: 0, blowTime: 0, x: start.x * TILE + 5, y: start.y * TILE + 4, w: 22, h: 28, vx: 0, vy: 0, grounded: false, fallDistance: 0, parachute: false, coyote: 0, buffer: 0, facing: 1, shield: false, shellHelmet: false, invincible: 0, star: 0, rainbow: 0, rainbowShoes: false, rainbowFart: 0, fartTrail: [], fartLength: 320, trail: [], trailTime: 0, cat: false, instinct: 0, instinctCooldown: 0, instinctX: 0, pipeCooldown: 0, pipeHeld: false, swimCooldown: 0, riftTime: 0, riftCooldown: 0, lastSpecial: false, coins: 0, safeSpot: { x: start.x * TILE + 5, y: start.y * TILE + 4 }, helperGift: null, rocketStage: null, rocketFuse: 0, rocketTime: 0, rocketDuration: 0, rocketStartX: 0, rocketStartY: 0, rocketDirection: 1, rocketLastCount: 6, fire: false, ice: false, bubblegun: false, fireCooldown: 0, mounted: null, mountCooldown: 0 };
+  const player = { sprinting: false, moveDistance: 0, vineId: null, vineGrip: 0, vineCooldown: 0, inkTime: 0, inkX: 0, inkY: 0, blowTime: 0, x: start.x * TILE + 5, y: start.y * TILE + 4, w: 22, h: 28, vx: 0, vy: 0, grounded: false, fallDistance: 0, parachute: false, coyote: 0, buffer: 0, facing: 1, shield: false, shellHelmet: false, invincible: 0, star: 0, rainbow: 0, rainbowShoes: false, rainbowFart: 0, fartTrail: [], fartLength: 320, trail: [], trailTime: 0, cat: false, instinct: 0, instinctCooldown: 0, instinctX: 0, pipeCooldown: 0, pipeHeld: false, swimCooldown: 0, riftTime: 0, riftCooldown: 0, lastSpecial: false, coins: 0, safeSpot: { x: start.x * TILE + 5, y: start.y * TILE + 4 }, helperGift: null, rocketStage: null, rocketFuse: 0, rocketTime: 0, rocketDuration: 0, rocketStartX: 0, rocketStartY: 0, rocketDirection: 1, rocketLastCount: 6, fire: false, ice: false, bubblegun: false, fireCooldown: 0, mounted: null, mountCooldown: 0 };
+  if (character) player.character = character;
+  fitPinball(player);
+  player.pinballAngle = 0;
+  resetPlayerVitals(player);
   const enemies = Object.keys(enemyKinds).map(Number).flatMap(id => positions(level, id).map(({ x, y }) => {
     const kind = enemyKinds[id], profile = enemyProfile({kind,tileId:id}), width = kind === 'centipede' ? (level.enemyDesigns?.find(e => e.x === x && e.y === y)?.design.length ?? 4) * 24 : profile.size[0];
     const height = profile.size[1];
@@ -1257,7 +1261,7 @@ function stepGameState(game, input, dt, advanceWorld) {
     game.lastJump = !!input.jump;
     const direction = (input.right ? 1 : 0) - (input.left ? 1 : 0);
     const sliding = p.grounded && p.slope;
-    const target = p.riftTime > 0 ? p.facing * 620 : (sliding ? p.slope * (underwater ? structureSetting(p.slopeTile,'waterSlideSpeed',150) : structureSetting(p.slopeTile,'slideSpeed',300)) + direction * structureSetting(p.slopeTile,'steerSpeed',75) : direction * (waterRide ? p.mounted.kind === 'dolphin' ? 310 : 210 : underwater ? 165 : p.mounted?.kind === 'quad' ? 330 : p.mounted ? 265 : 220)) * (p.wonderSlow > 0 ? .5 : 1);
+    const target = p.riftTime > 0 ? p.facing * 620 : (sliding ? p.slope * (underwater ? structureSetting(p.slopeTile,'waterSlideSpeed',150) : structureSetting(p.slopeTile,'slideSpeed',300)) + direction * structureSetting(p.slopeTile,'steerSpeed',75) : direction * (waterRide ? p.mounted.kind === 'dolphin' ? 310 : 210 : underwater ? 165 : p.mounted?.kind === 'quad' ? 330 : p.mounted ? 265 : p.sprinting ? RUN_SPEED : WALK_SPEED)) * (p.wonderSlow > 0 ? .5 : 1);
     // Direction changes on foot should take effect this step, instead of first
     // spending ~100 ms braking in the old direction. Keep special locomotion
     // and the extra momentum of a vine launch on their existing acceleration.
