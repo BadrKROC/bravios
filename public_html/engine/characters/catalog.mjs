@@ -116,5 +116,83 @@ export const CHARACTER_CATALOG = [
         "frame": "idle"
       }
     }
+  },
+  {
+    "id": "goku",
+    "name": "Goku",
+    "portrait": "gameplay/characters/goku/images/portrait.png",
+    "views": {
+      "side": {
+        "poses": {
+          "idle": "gameplay/characters/goku/images/platform/idle.png",
+          "side": "gameplay/characters/goku/images/platform/side.png",
+          "run": "gameplay/characters/goku/images/platform/run.png",
+          "jump": "gameplay/characters/goku/images/platform/jump.png",
+          "victory": "gameplay/characters/goku/images/platform/victory.png",
+          "land": "gameplay/characters/goku/images/platform/land.png",
+          "ride": "gameplay/characters/goku/images/platform/ride.png",
+          "run-1": "gameplay/characters/goku/images/platform/run-1.png",
+          "run-2": "gameplay/characters/goku/images/platform/run-2.png",
+          "run-3": "gameplay/characters/goku/images/platform/run-3.png",
+          "run-4": "gameplay/characters/goku/images/platform/run-4.png"
+        },
+        "frame": "side"
+      },
+      "front": {
+        "poses": {
+          "idle": "gameplay/characters/goku/images/platform/idle.png",
+          "side": "gameplay/characters/goku/images/platform/side.png",
+          "run": "gameplay/characters/goku/images/platform/run.png",
+          "jump": "gameplay/characters/goku/images/platform/jump.png",
+          "victory": "gameplay/characters/goku/images/platform/victory.png",
+          "land": "gameplay/characters/goku/images/platform/land.png",
+          "ride": "gameplay/characters/goku/images/platform/ride.png",
+          "run-1": "gameplay/characters/goku/images/platform/run-1.png",
+          "run-2": "gameplay/characters/goku/images/platform/run-2.png",
+          "run-3": "gameplay/characters/goku/images/platform/run-3.png",
+          "run-4": "gameplay/characters/goku/images/platform/run-4.png"
+        },
+        "frame": "idle"
+      }
+    }
+  },
+  {
+    "id": "doraemon",
+    "name": "Doraemon",
+    "portrait": "gameplay/characters/doraemon/images/portrait.png",
+    "views": {
+      "side": {
+        "poses": {
+          "idle": "gameplay/characters/doraemon/images/platform/idle.png",
+          "side": "gameplay/characters/doraemon/images/platform/side.png",
+          "run": "gameplay/characters/doraemon/images/platform/run.png",
+          "jump": "gameplay/characters/doraemon/images/platform/jump.png",
+          "victory": "gameplay/characters/doraemon/images/platform/victory.png",
+          "land": "gameplay/characters/doraemon/images/platform/land.png",
+          "ride": "gameplay/characters/doraemon/images/platform/ride.png",
+          "run-1": "gameplay/characters/doraemon/images/platform/run-1.png",
+          "run-2": "gameplay/characters/doraemon/images/platform/run-2.png",
+          "run-3": "gameplay/characters/doraemon/images/platform/run-3.png",
+          "run-4": "gameplay/characters/doraemon/images/platform/run-4.png"
+        },
+        "frame": "side"
+      },
+      "front": {
+        "poses": {
+          "idle": "gameplay/characters/doraemon/images/platform/idle.png",
+          "side": "gameplay/characters/doraemon/images/platform/side.png",
+          "run": "gameplay/characters/doraemon/images/platform/run.png",
+          "jump": "gameplay/characters/doraemon/images/platform/jump.png",
+          "victory": "gameplay/characters/doraemon/images/platform/victory.png",
+          "land": "gameplay/characters/doraemon/images/platform/land.png",
+          "ride": "gameplay/characters/doraemon/images/platform/ride.png",
+          "run-1": "gameplay/characters/doraemon/images/platform/run-1.png",
+          "run-2": "gameplay/characters/doraemon/images/platform/run-2.png",
+          "run-3": "gameplay/characters/doraemon/images/platform/run-3.png",
+          "run-4": "gameplay/characters/doraemon/images/platform/run-4.png"
+        },
+        "frame": "idle"
+      }
+    }
   }
 ];
