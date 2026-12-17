@@ -116,5 +116,44 @@ export const CHARACTER_CATALOG = [
         "frame": "idle"
       }
     }
+  },
+  {
+    "id": "badr",
+    "name": "Badr",
+    "portrait": "gameplay/characters/badr/images/portrait.png",
+    "views": {
+      "side": {
+        "poses": {
+          "idle": "gameplay/characters/badr/images/platform/idle.png",
+          "side": "gameplay/characters/badr/images/platform/side.png",
+          "run": "gameplay/characters/badr/images/platform/run.png",
+          "jump": "gameplay/characters/badr/images/platform/jump.png",
+          "victory": "gameplay/characters/badr/images/platform/victory.png",
+          "land": "gameplay/characters/badr/images/platform/land.png",
+          "ride": "gameplay/characters/badr/images/platform/ride.png",
+          "run-1": "gameplay/characters/badr/images/platform/run-1.png",
+          "run-2": "gameplay/characters/badr/images/platform/run-2.png",
+          "run-3": "gameplay/characters/badr/images/platform/run-3.png",
+          "run-4": "gameplay/characters/badr/images/platform/run-4.png"
+        },
+        "frame": "side"
+      },
+      "front": {
+        "poses": {
+          "idle": "gameplay/characters/badr/images/platform/idle.png",
+          "side": "gameplay/characters/badr/images/platform/side.png",
+          "run": "gameplay/characters/badr/images/platform/run.png",
+          "jump": "gameplay/characters/badr/images/platform/jump.png",
+          "victory": "gameplay/characters/badr/images/platform/victory.png",
+          "land": "gameplay/characters/badr/images/platform/land.png",
+          "ride": "gameplay/characters/badr/images/platform/ride.png",
+          "run-1": "gameplay/characters/badr/images/platform/run-1.png",
+          "run-2": "gameplay/characters/badr/images/platform/run-2.png",
+          "run-3": "gameplay/characters/badr/images/platform/run-3.png",
+          "run-4": "gameplay/characters/badr/images/platform/run-4.png"
+        },
+        "frame": "idle"
+      }
+    }
   }
 ];
